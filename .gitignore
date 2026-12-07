@@ -1,0 +1,19 @@
+# Secrets / environment
+.env
+ocp-virt.env
+*.env
+!*.env.example
+
+# Terraform state & provider binaries
+**/.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+crash.log
+
+# Terraform variable files (may contain secrets)
+terraform.tfvars
+**/terraform.tfvars
+
+# OS
+.DS_Store

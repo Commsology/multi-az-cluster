@@ -1,0 +1,36 @@
+# =============================================================================
+# Example tfvars — Multi-Zone ROVS VPC Layer
+# =============================================================================
+# Copy this file to terraform.tfvars and fill in your values.
+# NEVER commit terraform.tfvars — it is listed in .gitignore.
+#
+# Supply the API key via environment variable instead of writing it here:
+#   export TF_VAR_ibmcloud_api_key="your-ibm-cloud-api-key"
+# =============================================================================
+
+# IBM Cloud region (ROVS available in: us-south, us-east, ca-tor, ca-mon, eu-de)
+region = "us-south"
+
+# Prefix applied to all resource names
+name_prefix = "rovs"
+
+# Existing resource group
+resource_group_name = "rovs-rg"
+
+# One subnet CIDR per zone — keys define the zone set (minimum 3 required).
+# Must not overlap with other VPCs.
+subnet_cidrs = {
+  "us-south-1" = "10.10.10.0/24"
+  "us-south-2" = "10.10.20.0/24"
+  "us-south-3" = "10.10.30.0/24"
+}
+
+# OpenShift version to select in the console wizard
+ocp_version = "4.21"
+
+# Worker flavor — ROVS-compatible bare metal profile
+# Use: ibmcloud ks flavors --zone us-south-1 --provider vpc-gen2 | grep metal
+worker_flavor = "bx2d.metal.96x384"
+
+# Workers per zone (minimum 3 recommended for ODF replication)
+workers_per_zone = 3
