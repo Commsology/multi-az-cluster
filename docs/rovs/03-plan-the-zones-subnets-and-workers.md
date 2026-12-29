@@ -89,6 +89,6 @@ Next, [create the cluster in the console](04-create-a-rovs-cluster-in-the-consol
 
 ## Where these come from
 
-- [IBM Cloud OpenShift Virtualization Service documentation](https://cloud.ibm.com/docs/openshift?topic=openshift-openshift-virtualization-service)
+- [IBM Cloud OpenShift Virtualization Service documentation](https://cloud.ibm.com/docs/openshift?topic=openshift-rovs-overview)
 - [VPC subnet planning](https://cloud.ibm.com/docs/openshift?topic=openshift-vpc-subnets)
 - [IBM Cloud bare metal worker flavors](https://cloud.ibm.com/docs/openshift?topic=openshift-vpc-flavors)

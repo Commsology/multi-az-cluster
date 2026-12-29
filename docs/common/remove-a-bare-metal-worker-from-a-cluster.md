@@ -9,7 +9,7 @@ By the end of this tutorial you will have:
 - for a worker with OSDs, its OSDs marked out and their data rebalanced before the removal;
 - a check that the node is gone and ODF is healthy.
 
-This chapter removes a resource, so it has no diagram. [Add bare metal workers to a ROKS-V or ROVS cluster](add-bare-metal-workers-to-a-cluster.md) covers the reverse. The commands use the ROKS-V variables from `ocp-virt.env`. On ROVS, use `ibmcloud ks` and your own cluster name.
+[Add bare metal workers to a ROKS-V or ROVS cluster](add-bare-metal-workers-to-a-cluster.md) covers the reverse. The commands use the ROKS-V variables from `ocp-virt.env`. On ROVS, use `ibmcloud ks` and your own cluster name.
 
 ![A worker that holds OSDs has them marked out so that Ceph copies their data to the OSDs of the remaining workers. The IBM Cloud worker pool then removes the worker with ibmcloud oc worker rm.](images/remove-a-bare-metal-worker-from-a-cluster.drawio.svg)
 

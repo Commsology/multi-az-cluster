@@ -8,7 +8,9 @@ By the end of this tutorial you will have:
 - the MTV operator, subscribed to the channel in `MTV_CHANNEL` (`release-v2.7`);
 - a running `ForkliftController` named `forklift-controller`.
 
-MTV is available on ROKS-V. The managed ROVS service does not support it.
+The managed ROVS service does not install MTV either. You can install it there from OperatorHub.
+
+This chapter uses the channel `release-v2.7`. The multi-zone chapters and `deploy-roksv.sh` use `release-v2.11`, and the script records that `release-v2.7` is no longer in the operator catalogue. Check the channel before you subscribe.
 
 ![In the cluster ocp-virt-cluster, the namespace openshift-mtv holds the MTV operator and the ForkliftController forklift-controller. MTV uses OpenShift Virtualization in the namespace openshift-cnv.](images/17-install-the-migration-toolkit-for-virtualization.drawio.svg)
 

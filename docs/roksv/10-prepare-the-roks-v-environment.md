@@ -23,7 +23,7 @@ This chapter creates nothing in IBM Cloud. [Create the VPC for ROKS-V](11-create
 
 ## Before you begin
 
-- The IBM Cloud CLI (`ibmcloud`) is installed, with its `is` (VPC), `oc` (OpenShift), `kp` (Key Protect) and `secrets-manager` plug-ins. [Prepare tools and sign in to IBM Cloud for ROKS-V](03-prepare-tools-and-sign-in-for-roks-v.md) lists the tools and plug-ins.
+- The IBM Cloud CLI (`ibmcloud`) is installed, with its `is` (VPC), `oc` (OpenShift), `kp` (Key Protect) and `secrets-manager` plug-ins. [Prepare tools and sign in to IBM Cloud for ROKS-V](03-prepare-tools-and-sign-in-for-roks-v.md) lists the tools and installs the first two plug-ins. [Step 1 of the multi-zone tools chapter](31-prepare-the-tools-and-variables-for-a-multi-zone-cluster.md) has the commands for `kp` and `secrets-manager`.
 - `jq` is installed. Later chapters use it to read IDs from JSON output.
 - You have an IBM Cloud API key and the name of a resource group that you can create resources in.
 
@@ -184,7 +184,7 @@ The file holds these variables.
 
 | Variable | Value in the file | What it sets |
 |---|---|---|
-| `IBMCLOUD_API_KEY` | your key | The API key that `ibmcloud login` uses. Chapter 13 also stores it in the Key Protect secret. |
+| `IBMCLOUD_API_KEY` | your key | The API key that `ibmcloud login` uses. Do not use it for the Key Protect secret of chapter 13, which needs a separate Service ID key in `KP_SERVICE_API_KEY`. |
 | `REGION` | `eu-de` | The IBM Cloud region (Frankfurt). |
 | `RESOURCE_GROUP` | your group | The resource group that new resources go into. |
 | `NAME_PREFIX` | `ocp-virt` | The start of every resource name. |

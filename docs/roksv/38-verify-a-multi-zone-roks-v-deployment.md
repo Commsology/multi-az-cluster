@@ -10,7 +10,7 @@ By the end of this tutorial you will have confirmed:
 - the OpenShift Virtualization and MTV operators and the Transit Gateway connection;
 - the list of VMs and VM instances.
 
-This chapter changes nothing, so it has no diagram.
+This chapter changes nothing.
 
 ![The oc client reads the cluster ocp-virt-mz-cluster. The checks cover the nodes, the StorageCluster and its failure domain, encryption, the NFS storage class, OpenShift Virtualization, MTV, the Transit Gateway connection and the VMs.](images/38-verify-a-multi-zone-roks-v-deployment.drawio.svg)
 

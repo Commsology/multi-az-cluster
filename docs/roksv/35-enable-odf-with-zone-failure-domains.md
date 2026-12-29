@@ -65,7 +65,7 @@ Check that `oc get secret` lists `ibm-kp-secret`.
 
 ## Step 2: Check the available ODF versions
 
-The add-on version can lag behind the OpenShift version. List the versions and set `ODF_VERSION` to the latest one.
+The add-on version can lag behind the OpenShift version. List the versions and set `ODF_VERSION` to the latest one that supports the cluster's OpenShift version.
 
 ```bash
 ibmcloud oc cluster addon versions --addon openshift-data-foundation

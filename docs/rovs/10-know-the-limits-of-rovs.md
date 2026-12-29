@@ -2,7 +2,7 @@
 
 ROVS fixes the infrastructure, the add-on, the network and the licence. This page lists every limit and the needs that point to a self-managed ROKS-V cluster.
 
-![What ROVS fixes and what it does not offer. Inside the ROVS cluster: bare metal workers, the always-on add-on, OVN-Kubernetes with fixed MTU, ODF or VPC File, and the OVE licence. Not available on ROVS: VSI workers, MTV, Calico and OperatorHub installs, which need ROKS-V.](images/10-know-the-limits-of-rovs.drawio.svg)
+![What ROVS fixes and what it does not offer. Inside the ROVS cluster: bare metal workers, the always-on add-on, OVN-Kubernetes with fixed MTU, ODF or VPC File, and the OVE licence. Not available on ROVS: VSI workers, Calico and OperatorHub installs of the virtualization operators, which need ROKS-V.](images/10-know-the-limits-of-rovs.drawio.svg)
 
 [Download the editable diagram](images/10-know-the-limits-of-rovs.drawio.svg) to open it in draw.io. Bold labels are limits that ROVS fixes. Grey labels are what ROVS does not offer. The numbers in the diagram match this key:
 
@@ -32,6 +32,7 @@ ROVS fixes the infrastructure, the add-on, the network and the licence. This pag
 
 - The `openshift-virtualization` add-on is always on. You cannot disable or configure it.
 - Installing OpenShift Virtualization, NMState or Node Maintenance from OperatorHub is blocked.
+- The Migration Toolkit for Virtualization (MTV, also called Forklift) is not installed. You can install it from OperatorHub and manage it yourself. This was done on a ROVS cluster in November 2026.
 - The MTU settings (OVN 8900, nodes 9000) are pre-configured. Do not change them.
 - Outbound traffic protection is disabled and cannot be enabled.
 - The `entitlement` parameter cannot be set for ROVS clusters or worker pools. ROVS uses OVE only, with no BYOL and no Cloud Pak entitlements.
@@ -67,7 +68,6 @@ Use a self-managed ROKS-V cluster when you need any of these:
 
 - VSI worker nodes
 - custom or additional storage backends beyond ODF and VPC File
-- Migration Toolkit for Virtualization (MTV, also called Forklift)
 - full OCP licensing: CI/CD pipelines, Service Mesh, Serverless, Tracing, RHEL guest subscriptions
 - RHEL worker nodes
 - Calico CNI

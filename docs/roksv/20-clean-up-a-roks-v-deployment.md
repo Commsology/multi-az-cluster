@@ -138,6 +138,8 @@ The root key and the instance are deleted.
 
 The command finds the policy from `containers-kubernetes` to `kms` and deletes it if one exists.
 
+**Warning:** the command below selects every authorization policy from `containers-kubernetes` to `kms` in the account, including policies that other clusters use. Before you run it, list the policies with `ibmcloud iam authorization-policies` and delete only the one whose target is the Key Protect instance of this deployment.
+
 ```bash
 AUTH_POLICY_ID=$(ibmcloud iam authorization-policies --output json | jq -r ".[] | select(.source_service_name==\"containers-kubernetes\" and .target_service_name==\"kms\") | .id")
 if [ -n "$AUTH_POLICY_ID" ]; then

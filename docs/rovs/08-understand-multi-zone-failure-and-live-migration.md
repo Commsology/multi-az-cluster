@@ -60,4 +60,4 @@ To drain a node for maintenance, see [Maintain a node in a multi-zone ROVS clust
 ## Where these come from
 
 - [ROVS limitations](https://cloud.ibm.com/docs/openshift?topic=openshift-rovs-limitations)
-- [IBM Cloud OpenShift Virtualization Service documentation](https://cloud.ibm.com/docs/openshift?topic=openshift-openshift-virtualization-service)
+- [IBM Cloud OpenShift Virtualization Service documentation](https://cloud.ibm.com/docs/openshift?topic=openshift-rovs-overview)

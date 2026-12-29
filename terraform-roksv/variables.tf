@@ -59,7 +59,7 @@ variable "name_prefix" {
 }
 
 variable "resource_group_name" {
-  description = "Resource group name (will be created)"
+  description = "Name of an existing resource group"
   type        = string
   default     = "ocp-virt-mz-rg"
 }

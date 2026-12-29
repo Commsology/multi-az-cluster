@@ -53,14 +53,14 @@ ROVS clusters are VPC-only, bare-metal-only and RHCOS-only. There is no option f
 | Networking CNI | OVN-Kubernetes, fixed | OVN-Kubernetes, required and set at creation |
 | MTU | 8900 (OVN) and 9000 (nodes), fixed | Configurable; the same values are used |
 | Outbound traffic protection | Forced off | Configurable; must be disabled for image pulls |
-| Migration Toolkit (MTV) | Not included | Manual install, fully supported |
+| Migration Toolkit (MTV) | Not installed; you can install it from OperatorHub | Manual install, fully supported |
 | Worker node types | Bare metal only (RHCOS) | Bare metal only (RHCOS) |
 | Cluster creation path | Console only | CLI, Terraform or console |
 | OperatorHub installs of the virtualization operators | Blocked | Allowed |
 
-ROVS fits when you want a fast, low-overhead way to run VMs on IBM Cloud and do not need MTV, custom storage, full OCP licensing, VSI workers, Calico CNI or custom operator configuration.
+ROVS fits when you want a fast, low-overhead way to run VMs on IBM Cloud and do not need custom storage, full OCP licensing, VSI workers, Calico CNI or custom operator configuration.
 
-ROKS-V fits when you need VSI workers, custom storage backends, MTV, full OCP licensing features (CI/CD pipelines, Service Mesh, Serverless), RHEL nodes, Calico CNI or OperatorHub freedom. [The ROKS-V guide](../roksv/index.md) covers that path. [Limitations and when to use ROKS-V](10-know-the-limits-of-rovs.md) lists the full set of reasons.
+ROKS-V fits when you need VSI workers, custom storage backends, full OCP licensing features (CI/CD pipelines, Service Mesh, Serverless), RHEL nodes, Calico CNI or OperatorHub freedom. [The ROKS-V guide](../roksv/index.md) covers that path. [Limitations and when to use ROKS-V](10-know-the-limits-of-rovs.md) lists the full set of reasons.
 
 ## What a ROVS cluster contains
 

@@ -76,7 +76,6 @@ virtctl console <vm> -n <ns>
 - [Managing the openshift-virtualization add-on (IBM Cloud docs)](https://cloud.ibm.com/docs/openshift?topic=openshift-rovs-addon-virtualization)
 - [Managing ROVS clusters (IBM Cloud docs)](https://cloud.ibm.com/docs/openshift?topic=openshift-rovs-manage)
 - [ROVS limitations (IBM Cloud docs)](https://cloud.ibm.com/docs/openshift?topic=openshift-rovs-limitations)
-- [OpenShift Virtualization Service documentation (IBM Cloud docs)](https://cloud.ibm.com/docs/openshift?topic=openshift-openshift-virtualization-service)
 - [OpenShift Virtualization documentation (Red Hat)](https://docs.redhat.com/en/documentation/openshift_container_platform/4.21/html/virtualization)
 - [VPC subnet planning](https://cloud.ibm.com/docs/openshift?topic=openshift-vpc-subnets)
 - [IBM Cloud bare metal worker flavors](https://cloud.ibm.com/docs/openshift?topic=openshift-vpc-flavors)

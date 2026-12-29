@@ -133,6 +133,8 @@ ibmcloud resource service-instance-delete "$SM_NAME" -f
 
 Key Protect refuses to delete an instance that still holds keys, so delete the root key first. Then delete the instance, look up the authorization from `containers-kubernetes` to `kms` and delete it.
 
+**Warning:** the command below selects every authorization policy from `containers-kubernetes` to `kms` in the account, including policies that other clusters use. Before you run it, list the policies with `ibmcloud iam authorization-policies` and delete only the one whose target is the Key Protect instance of this deployment.
+
 ```bash
 ibmcloud kp key delete "$KP_ROOT_KEY_ID" --instance-id "$KP_INSTANCE_ID" -f
 ibmcloud resource service-instance-delete "$KP_NAME" -f

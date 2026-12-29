@@ -39,4 +39,4 @@ Kubernetes has not yet marked the node `NotReady`. The default node timeout is a
 ## Where these come from
 
 - [ROVS limitations](https://cloud.ibm.com/docs/openshift?topic=openshift-rovs-limitations)
-- [IBM Cloud OpenShift Virtualization Service documentation](https://cloud.ibm.com/docs/openshift?topic=openshift-openshift-virtualization-service)
+- [IBM Cloud OpenShift Virtualization Service documentation](https://cloud.ibm.com/docs/openshift?topic=openshift-rovs-overview)

@@ -9,7 +9,7 @@ By the end of this tutorial you will have:
 - the helper functions `log` and `wait_for_state`;
 - a signed-in IBM Cloud session targeting the resource group `ocp-virt-mz-rg` in `us-south`.
 
-This chapter builds nothing in IBM Cloud except the resource group, so it has no diagram.
+This chapter builds nothing in IBM Cloud except the resource group.
 
 ![The tools, the variable block and the helper functions feed a signed-in IBM Cloud session that targets the resource group ocp-virt-mz-rg in us-south.](images/31-prepare-the-tools-and-variables-for-a-multi-zone-cluster.drawio.svg)
 
@@ -225,7 +225,7 @@ Table 2 explains the ODF variables. [Enable ODF with zone failure domains](35-en
 
 The variables under "Derived IDs" are empty here. The later chapters fill them.
 
-Check the available ODF add-on versions after the cluster exists with `ibmcloud oc cluster addon versions --addon openshift-data-foundation`, and set `ODF_VERSION` to the latest one.
+Check the available ODF add-on versions after the cluster exists with `ibmcloud oc cluster addon versions --addon openshift-data-foundation`, and set `ODF_VERSION` to the latest one that supports the cluster's OpenShift version.
 
 ## Step 5: Add the helper functions
 

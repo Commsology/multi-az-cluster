@@ -2,7 +2,8 @@
 # Multi-Zone OpenShift Virtualization — Example values
 # =============================================================================
 # Copy this file to terraform.tfvars (gitignored) and fill in your values.
-# Prefer supplying the API key via the environment instead of this file:
+# Prefer supplying the API key via the environment instead of this file. A value
+# in terraform.tfvars overrides TF_VAR_*, so delete the matching line below:
 #   export TF_VAR_ibmcloud_api_key=...
 # For the in-cluster Key Protect secret (required), create a Service ID with
 # Reader-only access to the Key Protect instance and set:

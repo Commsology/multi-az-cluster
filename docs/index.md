@@ -17,7 +17,7 @@ Key to the diagram:
 - **ROKS-V:** Red Hat OpenShift on IBM Cloud with OpenShift Virtualization that you install and manage yourself.
 - **ROVS:** the Red Hat OpenShift Virtualization Service on IBM Cloud. IBM manages the virtualization add-on.
 - **ODF:** OpenShift Data Foundation, the storage that holds the VM disks.
-- **MTV:** Migration Toolkit for Virtualization. The ROVS limits page lists it as not available on ROVS.
+- **MTV:** Migration Toolkit for Virtualization. On ROVS it is not installed for you, and you can install it from OperatorHub.
 - **NMState:** the operator that sets node network configuration.
 
 ## Reading order

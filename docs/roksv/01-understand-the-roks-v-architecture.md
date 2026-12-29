@@ -2,7 +2,7 @@
 
 ROKS-V runs OpenShift Virtualization on a self-managed ROKS cluster of bare metal workers. This page lists its components, networking and worker flavor.
 
-The guide set covers one complete setup: a VPC cluster with bare metal workers, OpenShift Data Foundation (ODF) on local NVMe storage, the Virtualization operator and the Migration Toolkit for Virtualization (MTV). You install and operate ODF, the Virtualization operator, MTV and NMState yourself. In the managed service, ROVS, IBM does that for you.
+The guide set covers one complete setup: a VPC cluster with bare metal workers, OpenShift Data Foundation (ODF) on local NVMe storage, the Virtualization operator and the Migration Toolkit for Virtualization (MTV). You install and operate ODF, the Virtualization operator, MTV and NMState yourself. In the managed service, ROVS, IBM installs the Virtualization operator and NMState for you. You choose the storage (ODF or VPC File Storage) when you create the cluster, and you install MTV yourself if you need it.
 
 This is an architecture page. It has no steps. The next page is [Understand ODF advanced features for ROKS-V](02-understand-odf-advanced-features-for-roks-v.md).
 

@@ -122,4 +122,4 @@ Next, [verify the new cluster](05-verify-a-new-rovs-cluster.md).
 ## Where these come from
 
 - [Creating a ROVS cluster](https://cloud.ibm.com/docs/openshift?topic=openshift-rovs-cluster-create)
-- [OpenShift Virtualization Service documentation](https://cloud.ibm.com/docs/openshift?topic=openshift-openshift-virtualization-service)
+- [OpenShift Virtualization Service documentation](https://cloud.ibm.com/docs/openshift?topic=openshift-rovs-overview)

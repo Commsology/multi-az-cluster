@@ -157,12 +157,9 @@ ibmcloud oc cluster addon update openshift-data-foundation -c $CLUSTER_NAME \
 
 ibmcloud oc cluster addon update openshift-data-foundation -c $CLUSTER_NAME \
   --param "encryptionInTransit=true"
-
-ibmcloud oc cluster addon update openshift-data-foundation -c $CLUSTER_NAME \
-  --param "addSingleReplicaPool=true"
 ```
 
-The three commands enable NFS, encryption in transit and the single-replica pool. The single-replica pool has no redundancy. On IBM Cloud, single-replica pools do not work with rack-based failure domains, because the Ceph device classes do not match.
+The two commands enable NFS and encryption in transit. Do not turn on the single-replica pool this way. [ODF advanced features](02-understand-odf-advanced-features-for-roks-v.md) records that the add-on update command does not accept `--param` for it, and that it does not work with the rack failure domain of a single-zone cluster.
 
 ## Next steps
 
