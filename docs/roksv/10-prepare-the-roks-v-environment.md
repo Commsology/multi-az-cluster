@@ -128,7 +128,7 @@ export TAINT_NODES="false"            # Taint nodes for ODF-only workloads
 # -----------------------------------------------------------------------------
 # MTV Configuration
 # -----------------------------------------------------------------------------
-export MTV_CHANNEL="release-v2.7"
+export MTV_CHANNEL="release-v2.11"
 
 # -----------------------------------------------------------------------------
 # COS Configuration
@@ -240,7 +240,7 @@ These variables name the supporting services and the MTV channel.
 
 | Variable | Value in the file | What it sets |
 |---|---|---|
-| `MTV_CHANNEL` | `release-v2.7` | The operator channel for the Migration Toolkit for Virtualization. |
+| `MTV_CHANNEL` | `release-v2.11` | The operator channel for the Migration Toolkit for Virtualization. |
 | `COS_NAME` | `${NAME_PREFIX}-cos` | The Object Storage instance, which the OpenShift registry needs. |
 | `KP_NAME`, `KP_ROOT_KEY_NAME` | `${NAME_PREFIX}-kp`, `${NAME_PREFIX}-root-key` | The Key Protect instance and its root key. |
 | `SM_NAME`, `SM_SECRET_GROUP` | `${NAME_PREFIX}-sm`, `${NAME_PREFIX}-secret-group` | The Secrets Manager instance and its secret group. |

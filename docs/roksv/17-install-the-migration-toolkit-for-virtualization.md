@@ -5,12 +5,12 @@ Install the Migration Toolkit for Virtualization (MTV) operator and its controll
 By the end of this tutorial you will have:
 
 - the namespace `openshift-mtv` with an operator group;
-- the MTV operator, subscribed to the channel in `MTV_CHANNEL` (`release-v2.7`);
+- the MTV operator, subscribed to the channel in `MTV_CHANNEL` (`release-v2.11`);
 - a running `ForkliftController` named `forklift-controller`.
 
 The managed ROVS service does not install MTV either. You can install it there from OperatorHub.
 
-This chapter uses the channel `release-v2.7`. The multi-zone chapters and `deploy-roksv.sh` use `release-v2.11`, and the script records that `release-v2.7` is no longer in the operator catalogue. Check the channel before you subscribe.
+`deploy-roksv.sh` records that the earlier MTV channel is no longer in the operator catalogue. Check the channel before you subscribe.
 
 ![In the cluster ocp-virt-cluster, the namespace openshift-mtv holds the MTV operator and the ForkliftController forklift-controller. MTV uses OpenShift Virtualization in the namespace openshift-cnv.](images/17-install-the-migration-toolkit-for-virtualization.drawio.svg)
 
@@ -29,7 +29,7 @@ This chapter uses the channel `release-v2.7`. The multi-zone chapters and `deplo
 
 - **MTV:** the Migration Toolkit for Virtualization, which moves VMs from VMware and other hypervisors to OpenShift Virtualization. It is based on the Forklift project.
 - **ForkliftController:** the resource that tells the MTV operator to deploy the migration controller.
-- **Operator channel:** the update stream of an operator. `release-v2.7` is one MTV release stream.
+- **Operator channel:** the update stream of an operator. `release-v2.11` is one MTV release stream.
 - **Install plan approval:** `Automatic` installs operator updates in the channel without asking.
 
 ## Step 1: Create the namespace and the operator group

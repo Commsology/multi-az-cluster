@@ -19,6 +19,9 @@ set -euo pipefail
 #   - oc CLI
 #   - jq
 #   - curl (Step 4 uses REST API for multi-zone cluster creation)
+#   - KP_SERVICE_API_KEY: API key of a Service ID. Grant that Service ID Reader
+#     access to the Key Protect instance after step 3 creates it, while the
+#     cluster builds
 # =============================================================================
 
 # =============================================================================
@@ -146,6 +149,23 @@ wait_for_state() {
 }
 
 # =============================================================================
+# CHECK THE KEY PROTECT SERVICE KEY (before anything is created)
+# =============================================================================
+
+# ODF stores this key in a cluster-visible Secret (step 6), so it must be a
+# dedicated Service ID API key with Reader-only access to Key Protect, not the
+# account-owning deploy key. There is no fallback. The Key Protect instance does
+# not exist yet: step 3 creates it, and the access is granted then.
+if [[ -z "${KP_SERVICE_API_KEY:-}" ]]; then
+  log "ERROR: KP_SERVICE_API_KEY is not set. Create a Service ID and export KP_SERVICE_API_KEY with its API key. After step 3 creates the '${KP_NAME}' Key Protect instance, grant the Service ID Reader-only access to it."
+  exit 1
+fi
+if [[ "$KP_SERVICE_API_KEY" == "$IBMCLOUD_API_KEY" ]]; then
+  log "ERROR: KP_SERVICE_API_KEY must differ from IBMCLOUD_API_KEY. The cluster-visible secret must not hold the deploy key."
+  exit 1
+fi
+
+# =============================================================================
 # STEP 1: LOGIN
 # =============================================================================
 
@@ -249,6 +269,7 @@ ibmcloud resource service-instance-create "$KP_NAME" kms tiered-pricing "$REGION
 KP_CRN=$(ibmcloud resource service-instance "$KP_NAME" --output json | jq -r '.[0].crn')
 KP_INSTANCE_ID=$(ibmcloud resource service-instance "$KP_NAME" --output json | jq -r '.[0].guid')
 log "Key Protect created: ${KP_INSTANCE_ID}"
+log "ACTION: Grant the Service ID of KP_SERVICE_API_KEY Reader access to Key Protect instance ${KP_INSTANCE_ID} (${KP_NAME}) now. ODF uses the key after the cluster is ready."
 
 # ---- Key Protect root key ----
 log "Creating root key: ${KP_ROOT_KEY_NAME}"
@@ -422,18 +443,7 @@ log "===== Step 6: KMS Secret for ODF Encryption ====="
 # Create openshift-storage namespace
 oc create namespace openshift-storage --dry-run=client -o yaml | oc apply -f -
 
-# Create KMS secret with Key Protect credentials.
-# Requires a dedicated Service ID API key scoped to Reader-only on the Key Protect
-# instance (export KP_SERVICE_API_KEY). Only this key lands in a cluster-visible
-# Secret, so it must not be the account-owning deploy key. There is no fallback.
-if [[ -z "${KP_SERVICE_API_KEY:-}" ]]; then
-  log "ERROR: KP_SERVICE_API_KEY is not set. Create a Service ID with Reader-only access to the '${KP_NAME}' Key Protect instance and export KP_SERVICE_API_KEY with its API key."
-  exit 1
-fi
-if [[ "$KP_SERVICE_API_KEY" == "$IBMCLOUD_API_KEY" ]]; then
-  log "ERROR: KP_SERVICE_API_KEY must differ from IBMCLOUD_API_KEY. The cluster-visible secret must not hold the deploy key."
-  exit 1
-fi
+# Create KMS secret with the Key Protect credentials checked before step 1.
 KP_API_KEY_B64=$(echo -n "$KP_SERVICE_API_KEY" | base64)
 KP_ROOT_KEY_B64=$(echo -n "$KP_ROOT_KEY_ID" | base64)
 

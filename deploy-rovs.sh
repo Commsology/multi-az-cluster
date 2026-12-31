@@ -172,7 +172,10 @@ log "===== Step 3: Preflight — Flavor Check ====="
 
 for zone in "${ZONES[@]}"; do
   log "Zone ${zone}: checking bare metal flavors..."
-  if ! ibmcloud ks flavors --zone "$zone" --provider vpc-gen2 | grep -q metal; then
+  # Output is captured before it is matched: with pipefail, "command | grep -q"
+  # can report a failure after a match, because grep closes the pipe early.
+  flavors=$(ibmcloud ks flavors --zone "$zone" --provider vpc-gen2 || true)
+  if ! grep -q metal <<<"$flavors"; then
     log "ERROR: No metal flavors found in zone ${zone}. Cannot continue."
     exit 1
   fi
@@ -185,7 +188,7 @@ for zone in "${ZONES[@]}"; do
     exit 1
   fi
 
-  if ! echo "$flavor_info" | grep -qi "openshift-vs"; then
+  if ! grep -qi "openshift-vs" <<<"$flavor_info"; then
     log "ERROR: Flavor '${BM_FLAVOR}' in zone ${zone} does not carry the openshift-vs tag."
     log "       ROVS requires an openshift-vs d-flavor (local NVMe). Check available flavors with:"
     log "       ibmcloud ks flavors --zone ${zone} --provider vpc-gen2 | grep metal"
@@ -214,7 +217,7 @@ else
   log "  ROVS cluster creation is console-only. No CLI/API path exists."
   log ""
   log "  Steps:"
-  log "  1. In the IBM Cloud console (https://cloud.ibm.com), go to Infrastructure > OpenShift Virtualization > Create cluster"
+  log "  1. In the IBM Cloud console (https://cloud.ibm.com), go to Infrastructure > OpenShift virtualization > Create cluster"
   log "  2. Set OpenShift version to 4.21 or later"
   log "  3. Select storage: ODF (built-in)"
   log "  4. Select VPC:     ${VPC_NAME}"
@@ -223,7 +226,7 @@ else
   log "  7. Set workers per zone: ${WORKERS_PER_ZONE}"
   log "  8. Name the cluster: ${CLUSTER_NAME}"
   log "  9. Click 'Create' and wait until the cluster shows Normal/Ready"
-  log "     (bare metal provisioning typically takes 90–150 minutes)"
+  log "     (provisioning typically takes 30 to 45 minutes)"
   log ""
   log "  VPC subnets created by this script:"
   for zone in "${ZONES[@]}"; do
@@ -254,7 +257,7 @@ oc get nodes
 addon_ls=$(ibmcloud ks cluster addon ls --cluster "$CLUSTER_NAME")
 log "Installed add-ons:"; echo "$addon_ls"
 
-if ! echo "$addon_ls" | grep -q "openshift-virtualization"; then
+if ! grep -q "openshift-virtualization" <<<"$addon_ls"; then
   log "WARNING: openshift-virtualization add-on not yet listed. It may still be installing."
 fi
 

@@ -345,7 +345,7 @@ variable "vpc_file_csi_version" {
 variable "mtv_channel" {
   description = "MTV operator channel"
   type        = string
-  default     = "release-v2.7"
+  default     = "release-v2.11"
 }
 ```
 
@@ -438,7 +438,7 @@ vpc_file_csi_version    = "2.0"         # VPC File CSI Driver version
 # -----------------------------------------------------------------------------
 # MTV Configuration
 # -----------------------------------------------------------------------------
-mtv_channel      = "release-v2.7"
+mtv_channel      = "release-v2.11"
 ```
 
 Check each ODF value against the cluster once it is up, because the NVMe specifications vary by flavor.

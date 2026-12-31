@@ -133,7 +133,7 @@ variable "osd_size" {
 variable "num_of_osd" {
   description = "Number of OSDs per node (1–8 for bx2d-metal with 8 NVMe drives)"
   type        = string
-  default     = "1"
+  default     = "8"
 }
 
 variable "resource_profile" {
@@ -157,13 +157,13 @@ variable "use_ceph_rbd_as_default" {
 variable "ignore_noobaa" {
   description = "Set to true to skip NooBaa/MCG deployment"
   type        = bool
-  default     = false
+  default     = true
 }
 
 variable "disable_noobaa_lb" {
   description = "Disable NooBaa load balancer (use internal only)"
   type        = bool
-  default     = false
+  default     = true
 }
 
 variable "add_single_replica_pool" {
@@ -196,5 +196,5 @@ variable "taint_nodes" {
 variable "mtv_channel" {
   description = "MTV operator subscription channel"
   type        = string
-  default     = "release-v2.7"
+  default     = "release-v2.11"
 }

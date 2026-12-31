@@ -80,7 +80,7 @@ output "odf_storage_classes" {
     encrypted      = "ocs-storagecluster-ceph-rbd"
     filesystem     = "ocs-storagecluster-cephfs"
     nfs            = "ocs-storagecluster-ceph-nfs"
-    object         = "openshift-storage.noobaa.io"
+    object         = var.ignore_noobaa ? null : "openshift-storage.noobaa.io"
   }
 }
 

@@ -19,7 +19,7 @@ The guides were written from the IBM Cloud and Red Hat documentation and from a 
 
 - An IBM Cloud account with permission to create VPC, Kubernetes, Transit Gateway, Key Protect, Secrets Manager and Object Storage resources, and a quota for bare metal workers.
 - An IBM Cloud API key, set in your shell as `IBMCLOUD_API_KEY`. Never write it into a file in this repository.
-- A second API key, from a Service ID with Reader access to the Key Protect instance, set as `KP_SERVICE_API_KEY` (`kp_service_id_api_key` for Terraform). ODF stores it in a secret that can be read inside the cluster, so it must not be your account key. `deploy-roksv.sh` creates that Key Protect instance (`ocp-virt-mz-kp`) itself, so export the key before you start and give the Service ID its access while the cluster builds. `deploy-roksv.sh` and `terraform-roksv` need it. The script checks it only after it has built the cluster, so set it before you start.
+- A second API key, from a Service ID with Reader access to the Key Protect instance, set as `KP_SERVICE_API_KEY` (`kp_service_id_api_key` for Terraform). ODF stores it in a secret that can be read inside the cluster, so it must not be your account key. `deploy-roksv.sh` creates that Key Protect instance (`ocp-virt-mz-kp`) itself, so export the key before you start and give the Service ID its access while the cluster builds. `deploy-roksv.sh` and `terraform-roksv` need it. The script stops before it creates anything if the key is not set.
 - The `ibmcloud` command line with the plugins that chapter 31 of the ROKS-V guide installs, plus `oc`, `jq` and `curl`.
 - Terraform 1.9 or later, for the Terraform modules.
 - bash 4 or later, for the scripts. The macOS `/bin/bash` is 3.2.
@@ -39,7 +39,7 @@ The guides are also published at <https://www.commsology.com/guides/multi-az-clu
 ## Scripts and Terraform
 
 - `deploy-roksv.sh` and `destroy-roksv.sh` create and remove a three-zone ROKS-V deployment with the IBM Cloud command line.
-- `terraform-roksv/` is a Terraform module for the same three-zone design. Some of its defaults differ from the script, for example the OSDs per node and the MTV channel. Copy `terraform.tfvars.example` to `terraform.tfvars` and fill in your values. To give the two API keys as `TF_VAR_ibmcloud_api_key` and `TF_VAR_kp_service_id_api_key` instead, delete their lines from the file. Then run `terraform init` and `terraform apply`.
+- `terraform-roksv/` is a Terraform module for the same three-zone design. Its storage defaults and MTV channel match the script: 8 OSDs per node and no NooBaa object storage. Copy `terraform.tfvars.example` to `terraform.tfvars` and fill in your values. To give the two API keys as `TF_VAR_ibmcloud_api_key` and `TF_VAR_kp_service_id_api_key` instead, delete their lines from the file. Then run `terraform init` and `terraform apply`. If you applied this module before 29 December 2026 and did not set these variables, set `num_of_osd = "1"`, `ignore_noobaa = false`, `disable_noobaa_lb = false` and `mtv_channel = "release-v2.7"` in `terraform.tfvars` before you apply again. Without them, the apply changes the ODF add-on settings of the running cluster, and that change has not been tested.
 - `deploy-rovs.sh`, `destroy-rovs.sh` and `terraform-rovs/` prepare and remove the VPC layer for ROVS. ROVS cluster creation is console-only, so the script pauses for you to create the cluster.
 
 Before you run a script, read the variables at its top. The resource group and name prefix are examples that you can change.

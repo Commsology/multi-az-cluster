@@ -319,12 +319,28 @@ fi
 log "Cleaning up orphaned VPC resource controller entries..."
 IAM_TOKEN=$(ibmcloud iam oauth-tokens --output json 2>/dev/null | jq -r '.iam_token') || true
 
-if [[ -n "$IAM_TOKEN" ]]; then
+# Only run when the VPC existed and is now confirmed gone: the VPC list was read
+# and no longer holds its ID. A failed lookup does not count as gone.
+VPC_GONE=false
+if [[ -n "$VPC_ID" ]]; then
+  for _ in 1 2 3 4 5 6; do
+    if ibmcloud is vpcs --output json 2>/dev/null \
+      | jq -e --arg id "$VPC_ID" 'type == "array" and all(.[]; .id != $id)' >/dev/null 2>&1; then
+      VPC_GONE=true
+      break
+    fi
+    sleep 10
+  done
+fi
+
+if [[ "$VPC_GONE" != "true" ]]; then
+  log "  VPC '${VPC_NAME}' is not confirmed deleted — skipping the force-delete"
+elif [[ -n "$IAM_TOKEN" ]]; then
   # Scope force-deletion to resources this stack created (name starts with
-  # NAME_PREFIX) so a shared resource group's unrelated VPC resources are never
+  # "<prefix>-") so a shared resource group's unrelated VPC resources are never
   # touched, and surface non-2xx responses instead of swallowing them.
   ORPHANED_GUIDS=$(ibmcloud resource service-instances --type all -g "$RESOURCE_GROUP" --output json 2>/dev/null \
-    | jq -r --arg p "$NAME_PREFIX" '.[] | select((.crn | test("::vpc:|::subnet:|::public-gateway:|::security-group:|::network-acl:|::endpoint-gateway:|::floating-ip:")) and (.name | startswith($p))) | .guid' 2>/dev/null) || true
+    | jq -r --arg p "$NAME_PREFIX" '.[] | select((.crn | test("::vpc:|::subnet:|::public-gateway:|::security-group:|::network-acl:|::endpoint-gateway:|::floating-ip:")) and (.name | startswith($p + "-"))) | .guid' 2>/dev/null) || true
 
   for guid in $ORPHANED_GUIDS; do
     log "  Force-deleting orphaned RC entry: ${guid}"

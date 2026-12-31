@@ -48,13 +48,13 @@ workers_per_zone = 1
 # -----------------------------------------------------------------------------
 odf_version      = "4.20.0"
 osd_size         = "2980Gi"
-num_of_osd       = "1"
+num_of_osd       = "8"
 resource_profile = "balanced"
 
 # Storage Features
 enable_nfs              = true
-ignore_noobaa           = false
-disable_noobaa_lb       = false
+ignore_noobaa           = true
+disable_noobaa_lb       = true
 use_ceph_rbd_as_default = false
 add_single_replica_pool = false
 
@@ -68,4 +68,4 @@ taint_nodes = false
 # -----------------------------------------------------------------------------
 # MTV Configuration
 # -----------------------------------------------------------------------------
-mtv_channel = "release-v2.7"
+mtv_channel = "release-v2.11"
